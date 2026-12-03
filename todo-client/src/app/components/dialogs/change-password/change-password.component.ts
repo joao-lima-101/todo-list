@@ -34,6 +34,7 @@ export class ChangePasswordDialog {
   private readonly api = inject(UserService);
   private snackBar = inject(CustomSnackBarService);
   readonly dialogRef = inject(MatDialogRef<ChangePasswordDialog>);
+  readonly seePassword = signal(false);
 
   hasPasswordError = computed(() => {
     const password = this.changePasswordForm.password();

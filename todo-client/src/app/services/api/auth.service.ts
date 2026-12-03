@@ -15,7 +15,6 @@ import { CustomSnackBarService } from '../custom-snackbar.service';
 export class AuthService {
   private httpClient = inject(HttpClient);
   private readonly apiUrl = environment.apiUrl;
-  private readonly snackBar = inject(CustomSnackBarService);
 
   login(data: LoginRequest): Observable<{ message: string }> {
     return this.httpClient.post<{ message: string }>(`${this.apiUrl}/auth/login`, data);
@@ -37,17 +36,7 @@ export class AuthService {
     });
   }
 
-  private me(): Observable<UserResponse> {
+  me(): Observable<UserResponse> {
     return this.httpClient.get<UserResponse>(`${this.apiUrl}/auth/me`);
   }
-
-  readonly userResource = rxResource({
-    stream: () =>
-      this.me().pipe(
-        catchError((httpError: HttpErrorResponse) => {
-          this.snackBar.error(httpError.error.message || 'Erro ao carregar dados do usuário');
-          return of(null);
-        }),
-      ),
-  });
 }
